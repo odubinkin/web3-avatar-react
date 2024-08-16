@@ -32,11 +32,13 @@ const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
         }
     }, [address, size]);
 
+    const jazziconContainer = <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
+    
     if (!queryContext || !wagmiContext) {
         console.error(
             "Avatar must be used within QueryClientProvider from '@tanstack/query-core' and WagmiContext from 'wagmi'"
         );
-        return <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
+        return jazziconContainer;
     }
 
     const { data: ensAvatar, error } = useEnsAvatar({
@@ -51,7 +53,7 @@ const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
     }, [ensAvatar, error]);
 
     if (!name || !ensAvatar) {
-        return <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
+        return jazziconContainer;
     }
 
     return <img src={ensAvatar} alt={name} style={{ width: size, height: size, borderRadius: '50%' }} />;
