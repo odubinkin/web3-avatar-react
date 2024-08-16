@@ -26,6 +26,7 @@ type Story = StoryObj<typeof meta>;
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Primary: Story = {
   args: {
+    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523"
 //    primary: true,
 //    label: 'Avatar',
   },
@@ -33,12 +34,14 @@ export const Primary: Story = {
 
 export const Secondary: Story = {
   args: {
+    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
 //    label: 'Avatar',
   },
 };
 
 export const Large: Story = {
   args: {
+    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
 //    size: 'large',
 //    label: 'Avatar',
   },
@@ -46,6 +49,7 @@ export const Large: Story = {
 
 export const Small: Story = {
   args: {
+    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
 //    size: 'small',
 //    label: 'Avatar',
   },

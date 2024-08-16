@@ -6,7 +6,7 @@ import jazzicon from '@metamask/jazzicon';
 import { QueryClientContext } from '@tanstack/react-query';
 
 interface AvatarProps {
-    address: string;
+    address: `0x${string}`;
     name: string | undefined;
     size?: number;
 }
@@ -22,15 +22,23 @@ const wagmiGatewayUrls = ['https://cloudflare-ipfs.com']
 
 const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
     const queryContext = useContext(QueryClientContext);
-    const wagmiContext = useContext(WagmiContext)
+    const wagmiContext = useContext(WagmiContext);
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (ref.current) {
+            ref.current.innerHTML = ''; // Clear the container
+            ref.current.appendChild(jazzicon(size, parseInt(address.slice(2, 10), 16)));
+        }
+    }, [address, size]);
+
     if (!queryContext || !wagmiContext) {
-        throw new Error(
+        console.error(
             "Avatar must be used within QueryClientProvider from '@tanstack/query-core' and WagmiContext from 'wagmi'"
         );
+        return <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
     }
-    
-    const ref = useRef<HTMLDivElement>(null);
-    
+
     const { data: ensAvatar, error } = useEnsAvatar({
         name: normalize(name || ''),
         gatewayUrls: wagmiGatewayUrls,
@@ -40,14 +48,7 @@ const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
 
     useEffect(() => {
         console.log('ENS Avatar:', ensAvatar, error);
-    }, [ensAvatar, error])
-
-    useEffect(() => {
-        if (ref.current) {
-            ref.current.innerHTML = ''; // Clear the container
-            ref.current.appendChild(jazzicon(size, parseInt(address.slice(2, 10), 16)));
-        }
-    }, [address, size]);
+    }, [ensAvatar, error]);
 
     if (!name || !ensAvatar) {
         return <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
