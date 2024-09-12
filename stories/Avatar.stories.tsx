@@ -4,7 +4,7 @@ import { fn } from '@storybook/test';
 import Avatar from '../src/Avatar/Avatar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { http, createConfig, WagmiProvider } from 'wagmi';
-import { mainnet } from 'wagmi/chains';
+import { mainnet, sepolia } from 'wagmi/chains';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta: Meta<typeof Avatar> = {
@@ -45,29 +45,44 @@ const config = createConfig({
 });
 const queryClient = new QueryClient();
 
+const customConfig = createConfig({
+  chains: [sepolia],
+  transports: {
+    [sepolia.id]: http(),
+  },
+});
 
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Primary: Story = {
+export const WithAvatar: Story = {
   args: {
     address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
-    name: "mythcraft.eth"
   },
 };
 
-export const Secondary: Story = {
+export const WithoutAvatar: Story = {
   args: {
     address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
   },
 };
 
-export const Large: Story = {
+export const ENSDisabled: Story = {
   args: {
-    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
+    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
+    skipENS: true
   },
 };
 
-export const Small: Story = {
+export const CustomConfig: Story = {
+  render: (args) => <Avatar {...args} config={customConfig} />, // Custom config can't be passed with args because of circular structure
   args: {
-    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
+    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
+    chainId: sepolia.id,
+  },
+};
+
+export const WrongChain: Story = {
+  args: {
+    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
+    chainId: sepolia.id,
   },
 };

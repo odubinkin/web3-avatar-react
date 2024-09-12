@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef } from 'react';
-import { createConfig, http, useEnsAvatar, WagmiContext } from 'wagmi';
+import { Config, createConfig, http, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
 import { mainnet } from 'viem/chains';
 import { normalize } from 'viem/ens';
 import jazzicon from '@metamask/jazzicon';
@@ -7,20 +7,21 @@ import { QueryClientContext } from '@tanstack/react-query';
 
 interface AvatarProps {
     address: `0x${string}`;
-    name: string | undefined;
     size?: number;
+    chainId?: number;
+    skipENS?: boolean;
+    config?: Config
 }
-
-const config = createConfig({
-    chains: [mainnet],
-    transports: {
-      [mainnet.id]: http(),
-    },
-})
 
 const wagmiGatewayUrls = ['https://cloudflare-ipfs.com']
 
-const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
+const Avatar: React.FC<AvatarProps> = ({ 
+    address, 
+    size = 42,
+    chainId = undefined,
+    skipENS = false,
+    config = undefined
+}) => {
     const queryContext = useContext(QueryClientContext);
     const wagmiContext = useContext(WagmiContext);
     const ref = useRef<HTMLDivElement>(null);
@@ -35,24 +36,34 @@ const Avatar: React.FC<AvatarProps> = ({ address, name, size = 42 }) => {
     const jazziconContainer = <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
     
     if (!queryContext || !wagmiContext) {
-        console.error(
-            "Avatar must be used within QueryClientProvider from '@tanstack/query-core' and WagmiContext from 'wagmi'"
+        !skipENS && console.error(
+            "To work with ENS, Avatar component must be used within QueryClientProvider from '@tanstack/query-core' and WagmiContext from 'wagmi'"
         );
         return jazziconContainer;
     }
 
-    const { data: ensAvatar, error } = useEnsAvatar({
-        name: normalize(name || ''),
+    const wagmiConfig = useConfig()
+    const wagmiChainId = useChainId({config: config || wagmiConfig})
+
+    const {data: name, error: nameError} = useEnsName({
+        address: skipENS ? undefined : address,
+        chainId: chainId || wagmiChainId,
+        config: config || wagmiConfig
+    })
+
+    const { data: ensAvatar, error: avatarError } = useEnsAvatar({
+        name: skipENS ? undefined : normalize(name || ''),
         gatewayUrls: wagmiGatewayUrls,
-        chainId: mainnet.id,
-        config
+        chainId: chainId || wagmiChainId,
+        config: config || wagmiConfig
     });
 
     useEffect(() => {
-        console.log('ENS Avatar:', ensAvatar, error);
-    }, [ensAvatar, error]);
+        console.log('ENS Name:', name, nameError)
+        console.log('ENS Avatar:', ensAvatar, avatarError);
+    }, [name, ensAvatar, avatarError, nameError]);
 
-    if (!name || !ensAvatar) {
+    if (skipENS || !name || !ensAvatar) {
         return jazziconContainer;
     }
 
