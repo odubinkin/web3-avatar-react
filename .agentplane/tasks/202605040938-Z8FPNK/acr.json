@@ -1,0 +1,149 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_202605040938-Z8FPNK",
+  "created_at": "2026-05-04T09:40:55.654Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.4.2"
+  },
+  "repository": {
+    "vcs": "git",
+    "remote": "git@github.com:odubinkin/web3-avatar-react.git",
+    "base_ref": "main",
+    "base_commit": "41c7ea3ed7902efda6b5bd55e7d7ee56133d21d1",
+    "work_ref": "main",
+    "work_commit": "41c7ea3ed7902efda6b5bd55e7d7ee56133d21d1"
+  },
+  "task": {
+    "task_id": "202605040938-Z8FPNK",
+    "title": "Configure npm publish metadata for package",
+    "intent": "Set scoped package name and publish config for npm distribution",
+    "requested_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "agent": {
+    "id": "CODER",
+    "name": "CODER",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "unknown",
+      "name": "unknown",
+      "version": "unknown"
+    },
+    "toolchain": [
+      {
+        "name": "agentplane",
+        "version": "0.4.2"
+      }
+    ]
+  },
+  "plan": {
+    "status": "approved",
+    "artifact": {
+      "path": ".agentplane/tasks/202605040938-Z8FPNK/README.md",
+      "sha256": "sha256:5a0ea7ad1a59d513e7e0b371e20a856656763cc1221021bb867b4bebf98a4b2a"
+    },
+    "approved_at": "2026-05-04T09:39:02.084Z",
+    "approved_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "permissions": {
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    },
+    "tools": [
+      {
+        "name": "shell",
+        "allowed": true
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "0.1.0",
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Approved plan exists."
+      },
+      {
+        "rule_id": "verification.required",
+        "decision": "pass",
+        "reason": "Verification is recorded as ok."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Configured @odubinkin/web3-avatar-react for npm publish",
+    "diff_stats": {
+      "files_changed": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "files": [],
+    "risk": {
+      "level": "medium",
+      "categories": [],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": []
+  },
+  "approvals": [
+    {
+      "approval_id": "approval_202605040938-Z8FPNK_plan",
+      "type": "plan_approval",
+      "decision": "approved",
+      "approved_by": {
+        "type": "agentplane_role",
+        "id": "ORCHESTRATOR"
+      },
+      "approved_at": "2026-05-04T09:39:02.084Z",
+      "scope": "task"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "task",
+      "path": ".agentplane/tasks/202605040938-Z8FPNK/README.md",
+      "sha256": "sha256:5a0ea7ad1a59d513e7e0b371e20a856656763cc1221021bb867b4bebf98a4b2a"
+    },
+    {
+      "type": "plan",
+      "path": ".agentplane/tasks/202605040938-Z8FPNK/README.md",
+      "sha256": "sha256:5a0ea7ad1a59d513e7e0b371e20a856656763cc1221021bb867b4bebf98a4b2a"
+    },
+    {
+      "type": "verification_log",
+      "path": ".agentplane/tasks/202605040938-Z8FPNK/README.md",
+      "sha256": "sha256:5a0ea7ad1a59d513e7e0b371e20a856656763cc1221021bb867b4bebf98a4b2a"
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "merge_ready": false,
+    "residual_risks": [
+      "Passed verification has no checks."
+    ],
+    "rollback": {
+      "available": true,
+      "notes": "Revert work_commit 41c7ea3ed7902efda6b5bd55e7d7ee56133d21d1 if downstream validation fails."
+    }
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:259089e4e5d18dc95eedb21fff69f88f9d7a6fb2024accfae8ee7502fc99557f",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}
