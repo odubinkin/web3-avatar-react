@@ -1,0 +1,149 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_202605040925-HJSMQK",
+  "created_at": "2026-05-04T09:36:58.088Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.4.2"
+  },
+  "repository": {
+    "vcs": "git",
+    "remote": "git@github.com:odubinkin/web3-avatar-react.git",
+    "base_ref": "main",
+    "base_commit": "70d8e9afc8e5f04dcb1f9d9bc36e68092768e142",
+    "work_ref": "main",
+    "work_commit": "70d8e9afc8e5f04dcb1f9d9bc36e68092768e142"
+  },
+  "task": {
+    "task_id": "202605040925-HJSMQK",
+    "title": "Limit ENS retries and make configurable",
+    "intent": "Set finite ENS retry behavior (default 5) and expose retry config for Avatar ENS queries.",
+    "requested_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "agent": {
+    "id": "CODER",
+    "name": "CODER",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "unknown",
+      "name": "unknown",
+      "version": "unknown"
+    },
+    "toolchain": [
+      {
+        "name": "agentplane",
+        "version": "0.4.2"
+      }
+    ]
+  },
+  "plan": {
+    "status": "approved",
+    "artifact": {
+      "path": ".agentplane/tasks/202605040925-HJSMQK/README.md",
+      "sha256": "sha256:adf99547038613d67182bb2b49bf89e8a4ac2f4d5708f15e8eabfa28c5c4fb42"
+    },
+    "approved_at": "2026-05-04T09:25:36.268Z",
+    "approved_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "permissions": {
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    },
+    "tools": [
+      {
+        "name": "shell",
+        "allowed": true
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "0.1.0",
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Approved plan exists."
+      },
+      {
+        "rule_id": "verification.required",
+        "decision": "pass",
+        "reason": "Verification is recorded as ok."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Retained only the working Storybook-level fix and removed ineffective component-level retry controls; added comprehensive README configuration and CORS guidance.",
+    "diff_stats": {
+      "files_changed": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "files": [],
+    "risk": {
+      "level": "medium",
+      "categories": [],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": []
+  },
+  "approvals": [
+    {
+      "approval_id": "approval_202605040925-HJSMQK_plan",
+      "type": "plan_approval",
+      "decision": "approved",
+      "approved_by": {
+        "type": "agentplane_role",
+        "id": "ORCHESTRATOR"
+      },
+      "approved_at": "2026-05-04T09:25:36.268Z",
+      "scope": "task"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "task",
+      "path": ".agentplane/tasks/202605040925-HJSMQK/README.md",
+      "sha256": "sha256:adf99547038613d67182bb2b49bf89e8a4ac2f4d5708f15e8eabfa28c5c4fb42"
+    },
+    {
+      "type": "plan",
+      "path": ".agentplane/tasks/202605040925-HJSMQK/README.md",
+      "sha256": "sha256:adf99547038613d67182bb2b49bf89e8a4ac2f4d5708f15e8eabfa28c5c4fb42"
+    },
+    {
+      "type": "verification_log",
+      "path": ".agentplane/tasks/202605040925-HJSMQK/README.md",
+      "sha256": "sha256:adf99547038613d67182bb2b49bf89e8a4ac2f4d5708f15e8eabfa28c5c4fb42"
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "merge_ready": false,
+    "residual_risks": [
+      "Passed verification has no checks."
+    ],
+    "rollback": {
+      "available": true,
+      "notes": "Revert work_commit 70d8e9afc8e5f04dcb1f9d9bc36e68092768e142 if downstream validation fails."
+    }
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:a3a1f3a62b4237ff761284bbc135760d552ca42e7dc01dc279efe76ccf90dff0",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}
