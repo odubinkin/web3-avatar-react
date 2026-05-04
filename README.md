@@ -56,6 +56,14 @@ export function App() {
 }
 ```
 
+## Requirements
+
+`Avatar` resolves ENS only when both providers are present:
+- `WagmiProvider`
+- `QueryClientProvider`
+
+Without them, component renders fallback Jazzicon.
+
 ## Behavior
 
 - If ENS avatar exists, component renders `<img>`.
@@ -64,17 +72,123 @@ export function App() {
 
 ## API
 
-`AvatarProps`:
+### `AvatarProps`
 
-- `address: 0x...` (required) - wallet address used for ENS and fallback seed.
-- `size?: number` - avatar width/height in px, default `42`.
-- `chainId?: number` - ENS lookup chain override.
-- `skipENS?: boolean` - disable ENS lookup, default `false`.
-- `config?: Config` - custom wagmi config override.
-- `gatewayUrls?: readonly string[]` - custom ENS avatar gateway URLs.
-- `alt?: string` - alt text fallback, default `"ENS avatar"`.
-- `className?: string` - CSS class for avatar element.
-- `style?: React.CSSProperties` - inline style merged with default circular style.
+- `address: \`0x${string}\`` (required)  
+  EVM address used for ENS resolution and deterministic Jazzicon seed.
+
+- `size?: number` (default: `42`)  
+  Width and height of avatar in pixels.
+
+- `chainId?: number`  
+  Explicit chain for ENS resolution.  
+  If omitted, uses current chain from wagmi context.
+
+- `skipENS?: boolean` (default: `false`)  
+  Disables ENS lookup and always renders fallback icon.
+
+- `config?: Config`  
+  Optional wagmi config override.  
+  If omitted, uses config from surrounding `WagmiProvider`.
+
+- `gatewayUrls?: readonly string[]` (default: `['https://cloudflare-ipfs.com']`)  
+  Custom gateway list used by `useEnsAvatar` for IPFS/media resolution.
+
+- `alt?: string` (default: `'ENS avatar'`)  
+  Alt text for `<img>` when ENS avatar is rendered.
+
+- `className?: string`  
+  Class applied to both fallback container and ENS `<img>`.
+
+- `style?: React.CSSProperties`  
+  Inline style merged with component defaults:
+  - `width: size`
+  - `height: size`
+  - `borderRadius: '50%'`
+  - `overflow: 'hidden'`
+
+## Configuration Guide
+
+### 1. Basic ENS-first usage
+
+```tsx
+<Avatar address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" />
+```
+
+### 2. Force deterministic fallback icon
+
+```tsx
+<Avatar address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" skipENS />
+```
+
+### 3. Override chain for ENS lookup
+
+```tsx
+<Avatar address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" chainId={1} />
+```
+
+### 4. Custom gateways for ENS avatar media
+
+```tsx
+<Avatar
+  address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+  gatewayUrls={['https://ipfs.io', 'https://cloudflare-ipfs.com']}
+/>
+```
+
+### 5. Style and sizing
+
+```tsx
+<Avatar
+  address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+  size={64}
+  className="avatar"
+  style={{ border: '2px solid #0ea5e9' }}
+/>
+```
+
+### 6. Custom wagmi config per component
+
+```tsx
+<Avatar
+  address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+  config={customWagmiConfig}
+/>
+```
+
+## Network and CORS Notes
+
+- ENS resolution is a browser JSON-RPC call. Browser enforces CORS and sends preflight `OPTIONS`.
+- Public RPC endpoints may still deny your local origin (`http://localhost:*`) and then ENS avatar cannot load.
+- This is expected behavior for many public nodes and does not mean `Avatar` is broken.
+
+### Local Storybook behavior
+
+When running Storybook locally, ENS avatar may not load because of RPC CORS policy.
+
+To reduce noisy repeated failed requests in Storybook examples, use:
+
+```tsx
+const config = createConfig({
+  chains: [mainnet],
+  transports: {
+    [mainnet.id]: http(undefined, { retryCount: 0 }),
+  },
+});
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnMount: false,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    },
+  },
+});
+```
+
+For production/browser apps, prefer RPC providers that explicitly allow your frontend origin or proxy requests via your backend.
 
 ## Storybook Scenarios
 

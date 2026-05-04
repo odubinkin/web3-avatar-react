@@ -9,18 +9,27 @@ import { mainnet, sepolia } from 'wagmi/chains';
 const mainnetConfig = createConfig({
   chains: [mainnet],
   transports: {
-    [mainnet.id]: http(),
+    [mainnet.id]: http(undefined, { retryCount: 0 }),
   },
 });
 
 const sepoliaConfig = createConfig({
   chains: [sepolia],
   transports: {
-    [sepolia.id]: http(),
+    [sepolia.id]: http(undefined, { retryCount: 0 }),
   },
 });
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnMount: false,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    },
+  },
+});
 const defaultArgs: AvatarProps = {
   address: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
   size: 42,
