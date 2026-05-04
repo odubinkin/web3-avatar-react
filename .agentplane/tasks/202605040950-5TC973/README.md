@@ -1,11 +1,11 @@
 ---
 id: "202605040950-5TC973"
 title: "Add Gravatar generator option"
-result_summary: "Released local changes for Avatar fallback generator support and version bump to 1.1.0."
+result_summary: "Implemented Gravatar fallback option and released package metadata as version 1.1.0."
 status: "DONE"
 priority: "med"
 owner: "CODER"
-revision: 7
+revision: 8
 origin:
   system: "manual"
 depends_on: []
@@ -23,8 +23,8 @@ verification:
   updated_by: "CODER"
   note: "Updated package version to 1.1.0 and completed Gravatar fallback implementation with blueimp-md5; tests and typecheck passed."
 commit:
-  hash: "23dd3ea38b4c3d9436863b7fa47cacbcca1725d4"
-  message: "🔧 package: configure scoped npm publish metadata"
+  hash: "8e560f77748e8434d0e8b8126bd591d6b7687c57"
+  message: "✨ avatar: add gravatar fallback and bump version 1.1.0"
 comments:
   -
     author: "CODER"
@@ -32,6 +32,9 @@ comments:
   -
     author: "CODER"
     body: "Verified: Added configurable Gravatar fallback alongside Jazzicon default, switched MD5 to blueimp-md5, updated tests/story/docs, and bumped package version to 1.1.0 with all required local checks passing."
+  -
+    author: "CODER"
+    body: "Verified: Added configurable Gravatar fallback alongside Jazzicon default, switched MD5 to blueimp-md5, updated tests/story/docs, and bumped package version to 1.1.0 with local checks passing."
 events:
   -
     type: "status"
@@ -59,8 +62,15 @@ events:
     from: "DOING"
     to: "DONE"
     note: "Verified: Added configurable Gravatar fallback alongside Jazzicon default, switched MD5 to blueimp-md5, updated tests/story/docs, and bumped package version to 1.1.0 with all required local checks passing."
+  -
+    type: "status"
+    at: "2026-05-04T09:58:57.639Z"
+    author: "CODER"
+    from: "DONE"
+    to: "DONE"
+    note: "Verified: Added configurable Gravatar fallback alongside Jazzicon default, switched MD5 to blueimp-md5, updated tests/story/docs, and bumped package version to 1.1.0 with local checks passing."
 doc_version: 3
-doc_updated_at: "2026-05-04T09:58:31.792Z"
+doc_updated_at: "2026-05-04T09:58:57.640Z"
 doc_updated_by: "CODER"
 description: "Support Gravatar generation in avatar component alongside jazzicon; add config param with jazzicon default; add tests and Story."
 sections:
