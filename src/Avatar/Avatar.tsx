@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef } from 'react';
 import { Config, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
 import { normalize } from 'viem/ens';
-import jazzicon from '@metamask/jazzicon';
+import jazzicon from 'jazzicon';
 import { QueryClientContext } from '@tanstack/react-query';
 
 interface AvatarProps {
