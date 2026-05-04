@@ -1,15 +1,10 @@
 {
   "name": "web3-avatar-react",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "license": "MIT",
   "dependencies": {
-    "@tanstack/react-query": "^5.100.9",
-    "jazzicon": "^2.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "viem": "^2.48.8",
-    "wagmi": "^3.6.9"
+    "jazzicon": "^2.0.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^1.9.0",
@@ -19,14 +14,44 @@
     "@storybook/react": "^8.6.18",
     "@storybook/react-webpack5": "^8.6.18",
     "@storybook/test": "^8.6.18",
+    "@tanstack/react-query": "^5.100.9",
     "@types/node": "^24.10.0",
     "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "storybook": "^8.6.18",
-    "typescript": "^5.9.3"
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "viem": "^2.48.8",
+    "wagmi": "^3.6.9"
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external react,react-dom,wagmi,viem,@tanstack/react-query,jazzicon",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "@tanstack/react-query": ">=5",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "viem": ">=2",
+    "wagmi": ">=3"
   }
 }

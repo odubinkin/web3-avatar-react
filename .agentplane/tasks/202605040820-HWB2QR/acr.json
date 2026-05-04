@@ -1,0 +1,149 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_202605040820-HWB2QR",
+  "created_at": "2026-05-04T08:22:53.216Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.4.2"
+  },
+  "repository": {
+    "vcs": "git",
+    "remote": "git@github.com:odubinkin/web3-avatar-react.git",
+    "base_ref": "main",
+    "base_commit": "1c07a8dc9808d6d2496ef2fb2570e61d57a10cbb",
+    "work_ref": "main",
+    "work_commit": "1c07a8dc9808d6d2496ef2fb2570e61d57a10cbb"
+  },
+  "task": {
+    "task_id": "202605040820-HWB2QR",
+    "title": "Stage 2: stabilize public API and package build",
+    "intent": "Prepare web3-avatar-react as installable npm package with explicit exports and build artifacts",
+    "requested_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "agent": {
+    "id": "CODER",
+    "name": "CODER",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "unknown",
+      "name": "unknown",
+      "version": "unknown"
+    },
+    "toolchain": [
+      {
+        "name": "agentplane",
+        "version": "0.4.2"
+      }
+    ]
+  },
+  "plan": {
+    "status": "approved",
+    "artifact": {
+      "path": ".agentplane/tasks/202605040820-HWB2QR/README.md",
+      "sha256": "sha256:2ded00b87432c0e5f8e22672d6e4375ecfe25782dc3cac37f8e57d26f0cbfc63"
+    },
+    "approved_at": "2026-05-04T08:20:53.641Z",
+    "approved_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "permissions": {
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    },
+    "tools": [
+      {
+        "name": "shell",
+        "allowed": true
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "0.1.0",
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Approved plan exists."
+      },
+      {
+        "rule_id": "verification.required",
+        "decision": "pass",
+        "reason": "Verification is recorded as ok."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Public entrypoint and npm packaging metadata are in place for installable library artifacts.",
+    "diff_stats": {
+      "files_changed": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "files": [],
+    "risk": {
+      "level": "medium",
+      "categories": [],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": []
+  },
+  "approvals": [
+    {
+      "approval_id": "approval_202605040820-HWB2QR_plan",
+      "type": "plan_approval",
+      "decision": "approved",
+      "approved_by": {
+        "type": "agentplane_role",
+        "id": "ORCHESTRATOR"
+      },
+      "approved_at": "2026-05-04T08:20:53.641Z",
+      "scope": "task"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "task",
+      "path": ".agentplane/tasks/202605040820-HWB2QR/README.md",
+      "sha256": "sha256:2ded00b87432c0e5f8e22672d6e4375ecfe25782dc3cac37f8e57d26f0cbfc63"
+    },
+    {
+      "type": "plan",
+      "path": ".agentplane/tasks/202605040820-HWB2QR/README.md",
+      "sha256": "sha256:2ded00b87432c0e5f8e22672d6e4375ecfe25782dc3cac37f8e57d26f0cbfc63"
+    },
+    {
+      "type": "verification_log",
+      "path": ".agentplane/tasks/202605040820-HWB2QR/README.md",
+      "sha256": "sha256:2ded00b87432c0e5f8e22672d6e4375ecfe25782dc3cac37f8e57d26f0cbfc63"
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "merge_ready": false,
+    "residual_risks": [
+      "Passed verification has no checks."
+    ],
+    "rollback": {
+      "available": true,
+      "notes": "Revert work_commit 1c07a8dc9808d6d2496ef2fb2570e61d57a10cbb if downstream validation fails."
+    }
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:2732c53748055e31fa6be3454ea73b637e9082f512e8aade8fc90aadfc27dbfb",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}

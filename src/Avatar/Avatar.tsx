@@ -4,7 +4,7 @@ import { normalize } from 'viem/ens';
 import jazzicon from 'jazzicon';
 import { QueryClientContext } from '@tanstack/react-query';
 
-interface AvatarProps {
+export interface AvatarProps {
     address: `0x${string}`;
     size?: number;
     chainId?: number;
