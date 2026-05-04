@@ -1,0 +1,149 @@
+{
+  "acr_version": "0.1.0",
+  "record_type": "agent_change_record",
+  "record_id": "acr_202605040950-5TC973",
+  "created_at": "2026-05-04T09:58:32.115Z",
+  "producer": {
+    "name": "agentplane",
+    "version": "0.4.2"
+  },
+  "repository": {
+    "vcs": "git",
+    "remote": "git@github.com:odubinkin/web3-avatar-react.git",
+    "base_ref": "main",
+    "base_commit": "23dd3ea38b4c3d9436863b7fa47cacbcca1725d4",
+    "work_ref": "main",
+    "work_commit": "23dd3ea38b4c3d9436863b7fa47cacbcca1725d4"
+  },
+  "task": {
+    "task_id": "202605040950-5TC973",
+    "title": "Add Gravatar generator option",
+    "intent": "Support Gravatar generation in avatar component alongside jazzicon; add config param with jazzicon default; add tests and Story.",
+    "requested_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "agent": {
+    "id": "CODER",
+    "name": "CODER",
+    "agent_type": "coding_agent",
+    "model": {
+      "provider": "unknown",
+      "name": "unknown",
+      "version": "unknown"
+    },
+    "toolchain": [
+      {
+        "name": "agentplane",
+        "version": "0.4.2"
+      }
+    ]
+  },
+  "plan": {
+    "status": "approved",
+    "artifact": {
+      "path": ".agentplane/tasks/202605040950-5TC973/README.md",
+      "sha256": "sha256:4615b579c95d8516bf9faa75e97c0f3785736351786afc648797b65af863090b"
+    },
+    "approved_at": "2026-05-04T09:50:45.137Z",
+    "approved_by": {
+      "type": "agentplane_role",
+      "id": "ORCHESTRATOR"
+    }
+  },
+  "permissions": {
+    "network": {
+      "mode": "approval_required"
+    },
+    "secrets": {
+      "access": "none"
+    },
+    "tools": [
+      {
+        "name": "shell",
+        "allowed": true
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "0.1.0",
+    "decisions": [
+      {
+        "rule_id": "plan.required",
+        "decision": "pass",
+        "reason": "Approved plan exists."
+      },
+      {
+        "rule_id": "verification.required",
+        "decision": "pass",
+        "reason": "Verification is recorded as ok."
+      }
+    ]
+  },
+  "changes": {
+    "summary": "Released local changes for Avatar fallback generator support and version bump to 1.1.0.",
+    "diff_stats": {
+      "files_changed": 0,
+      "insertions": 0,
+      "deletions": 0
+    },
+    "files": [],
+    "risk": {
+      "level": "medium",
+      "categories": [],
+      "protected_paths_touched": false
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "checks": []
+  },
+  "approvals": [
+    {
+      "approval_id": "approval_202605040950-5TC973_plan",
+      "type": "plan_approval",
+      "decision": "approved",
+      "approved_by": {
+        "type": "agentplane_role",
+        "id": "ORCHESTRATOR"
+      },
+      "approved_at": "2026-05-04T09:50:45.137Z",
+      "scope": "task"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "task",
+      "path": ".agentplane/tasks/202605040950-5TC973/README.md",
+      "sha256": "sha256:4615b579c95d8516bf9faa75e97c0f3785736351786afc648797b65af863090b"
+    },
+    {
+      "type": "plan",
+      "path": ".agentplane/tasks/202605040950-5TC973/README.md",
+      "sha256": "sha256:4615b579c95d8516bf9faa75e97c0f3785736351786afc648797b65af863090b"
+    },
+    {
+      "type": "verification_log",
+      "path": ".agentplane/tasks/202605040950-5TC973/README.md",
+      "sha256": "sha256:4615b579c95d8516bf9faa75e97c0f3785736351786afc648797b65af863090b"
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "merge_ready": false,
+    "residual_risks": [
+      "Passed verification has no checks."
+    ],
+    "rollback": {
+      "available": true,
+      "notes": "Revert work_commit 23dd3ea38b4c3d9436863b7fa47cacbcca1725d4 if downstream validation fails."
+    }
+  },
+  "integrity": {
+    "digest_algorithm": "sha256",
+    "record_digest": "sha256:02c9f7e7c53084fad90a3274ea1d2153fae57b93590a09114613f22b2d31a7e1",
+    "canonicalization": "rfc8785-jcs",
+    "signatures": []
+  }
+}

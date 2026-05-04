@@ -107,6 +107,9 @@ Without them, component renders fallback Jazzicon.
   - `borderRadius: '50%'`
   - `overflow: 'hidden'`
 
+- `fallbackGenerator?: 'jazzicon' | 'gravatar'` (default: `'jazzicon'`)  
+  Chooses fallback generation mode when ENS is unavailable or disabled.
+
 ## Configuration Guide
 
 ### 1. Basic ENS-first usage
@@ -156,6 +159,16 @@ Without them, component renders fallback Jazzicon.
 />
 ```
 
+### 7. Use Gravatar fallback mode
+
+```tsx
+<Avatar
+  address="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+  skipENS
+  fallbackGenerator="gravatar"
+/>
+```
+
 ## Network and CORS Notes
 
 - ENS resolution is a browser JSON-RPC call. Browser enforces CORS and sends preflight `OPTIONS`.
@@ -197,6 +210,7 @@ For production/browser apps, prefer RPC providers that explicitly allow your fro
 - Custom size/style overrides.
 - Custom gateway URL overrides.
 - Chain override flow.
+- Gravatar fallback mode.
 - Missing providers fallback behavior.
 
 ## Security Note

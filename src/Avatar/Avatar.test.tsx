@@ -1,8 +1,8 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { QueryClientContext } from '@tanstack/react-query';
 import { WagmiContext } from 'wagmi';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Avatar from './Avatar';
 
 const mockUseConfig = vi.fn<() => unknown>(() => ({ id: 'config' }));
@@ -35,10 +35,28 @@ describe('Avatar', () => {
     vi.clearAllMocks();
   });
 
+  afterEach(() => {
+    cleanup();
+  });
+
   it('renders jazzicon fallback without providers', () => {
     render(<Avatar address="0x1234567890123456789012345678901234567890" />);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByTestId('mock-jazzicon')).toBeInTheDocument();
+  });
+
+  it('renders gravatar fallback when fallbackGenerator is gravatar', () => {
+    render(
+      <Avatar
+        address="0x1234567890123456789012345678901234567890"
+        fallbackGenerator="gravatar"
+      />,
+    );
+
+    const img = screen.getByRole('img');
+    expect(img).toHaveAttribute('src', expect.stringContaining('www.gravatar.com/avatar/'));
+    expect(img).toHaveAttribute('src', expect.stringContaining('d=identicon'));
+    expect(screen.queryByTestId('mock-jazzicon')).not.toBeInTheDocument();
   });
 
   it('renders ENS image when ENS name and avatar are resolved', () => {

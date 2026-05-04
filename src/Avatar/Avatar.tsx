@@ -2,6 +2,7 @@ import React, { CSSProperties, useContext, useEffect, useRef } from 'react';
 import { Config, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
 import { normalize } from 'viem/ens';
 import jazzicon from 'jazzicon';
+import md5 from 'blueimp-md5';
 import { QueryClientContext } from '@tanstack/react-query';
 
 /**
@@ -50,9 +51,15 @@ export interface AvatarProps {
    * Optional inline style merged with default circular sizing style.
    */
   style?: CSSProperties;
+  /**
+   * Fallback avatar generator used when ENS is unavailable or disabled.
+   * @default 'jazzicon'
+   */
+  fallbackGenerator?: 'jazzicon' | 'gravatar';
 }
 
 const DEFAULT_GATEWAY_URLS = ['https://cloudflare-ipfs.com'] as const;
+const GRAVATAR_BASE_URL = 'https://www.gravatar.com/avatar';
 
 /**
  * Renders an ENS avatar for an address when available.
@@ -72,6 +79,7 @@ const Avatar: React.FC<AvatarProps> = ({
   alt = 'ENS avatar',
   className,
   style,
+  fallbackGenerator = 'jazzicon',
 }) => {
   const queryContext = useContext(QueryClientContext);
   const wagmiContext = useContext(WagmiContext);
@@ -79,11 +87,11 @@ const Avatar: React.FC<AvatarProps> = ({
   const hasRequiredProviders = Boolean(queryContext && wagmiContext);
 
   useEffect(() => {
-    if (ref.current) {
+    if (fallbackGenerator === 'jazzicon' && ref.current) {
       ref.current.innerHTML = '';
       ref.current.appendChild(jazzicon(size, parseInt(address.slice(2, 10), 16)));
     }
-  }, [address, size]);
+  }, [address, size, fallbackGenerator]);
 
   const containerStyle: CSSProperties = {
     width: size,
@@ -93,7 +101,16 @@ const Avatar: React.FC<AvatarProps> = ({
     ...style,
   };
 
-  const fallbackAvatar = <div ref={ref} className={className} style={containerStyle} />;
+  const fallbackAvatar = fallbackGenerator === 'gravatar'
+    ? (
+      <img
+        src={`${GRAVATAR_BASE_URL}/${md5(address.toLowerCase())}?d=identicon&s=${size}`}
+        alt={alt}
+        className={className}
+        style={containerStyle}
+      />
+      )
+    : <div ref={ref} className={className} style={containerStyle} />;
 
   if (!hasRequiredProviders) {
     if (!skipENS) {

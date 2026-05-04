@@ -65,6 +65,10 @@ const meta: Meta<typeof Avatar> = {
     gatewayUrls: { control: 'object' },
     className: { control: 'text' },
     alt: { control: 'text' },
+    fallbackGenerator: {
+      control: 'select',
+      options: ['jazzicon', 'gravatar'],
+    },
   },
   args: defaultArgs,
 };
@@ -99,6 +103,13 @@ export const CustomGatewayUrls: Story = {
 export const DifferentAddressFallback: Story = {
   args: {
     address: '0xdaE732e20bd2E105D12f8CE38d486E3a202f2893',
+  },
+};
+
+export const GravatarFallback: Story = {
+  args: {
+    skipENS: true,
+    fallbackGenerator: 'gravatar',
   },
 };
 
