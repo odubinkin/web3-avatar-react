@@ -2,7 +2,7 @@
   "acr_version": "0.1.0",
   "record_type": "agent_change_record",
   "record_id": "acr_202605040950-5TC973",
-  "created_at": "2026-05-04T09:58:57.927Z",
+  "created_at": "2026-05-04T09:59:08.601Z",
   "producer": {
     "name": "agentplane",
     "version": "0.4.2"
@@ -11,9 +11,9 @@
     "vcs": "git",
     "remote": "git@github.com:odubinkin/web3-avatar-react.git",
     "base_ref": "main",
-    "base_commit": "8e560f77748e8434d0e8b8126bd591d6b7687c57",
+    "base_commit": "7816fffc1f04bf8ad8e8f510920fa884a74a5ad4",
     "work_ref": "main",
-    "work_commit": "8e560f77748e8434d0e8b8126bd591d6b7687c57"
+    "work_commit": "7816fffc1f04bf8ad8e8f510920fa884a74a5ad4"
   },
   "task": {
     "task_id": "202605040950-5TC973",
@@ -44,7 +44,7 @@
     "status": "approved",
     "artifact": {
       "path": ".agentplane/tasks/202605040950-5TC973/README.md",
-      "sha256": "sha256:f8d1cc4cd53e0245394731e7c491ceaf037b299bcade962659f3919bb0120d00"
+      "sha256": "sha256:0d599e7cbab68602ef31f702b99eb29e528ee51b3087a21764cec1e263190b0a"
     },
     "approved_at": "2026-05-04T09:50:45.137Z",
     "approved_by": {
@@ -116,17 +116,17 @@
     {
       "type": "task",
       "path": ".agentplane/tasks/202605040950-5TC973/README.md",
-      "sha256": "sha256:f8d1cc4cd53e0245394731e7c491ceaf037b299bcade962659f3919bb0120d00"
+      "sha256": "sha256:0d599e7cbab68602ef31f702b99eb29e528ee51b3087a21764cec1e263190b0a"
     },
     {
       "type": "plan",
       "path": ".agentplane/tasks/202605040950-5TC973/README.md",
-      "sha256": "sha256:f8d1cc4cd53e0245394731e7c491ceaf037b299bcade962659f3919bb0120d00"
+      "sha256": "sha256:0d599e7cbab68602ef31f702b99eb29e528ee51b3087a21764cec1e263190b0a"
     },
     {
       "type": "verification_log",
       "path": ".agentplane/tasks/202605040950-5TC973/README.md",
-      "sha256": "sha256:f8d1cc4cd53e0245394731e7c491ceaf037b299bcade962659f3919bb0120d00"
+      "sha256": "sha256:0d599e7cbab68602ef31f702b99eb29e528ee51b3087a21764cec1e263190b0a"
     }
   ],
   "result": {
@@ -137,12 +137,12 @@
     ],
     "rollback": {
       "available": true,
-      "notes": "Revert work_commit 8e560f77748e8434d0e8b8126bd591d6b7687c57 if downstream validation fails."
+      "notes": "Revert work_commit 7816fffc1f04bf8ad8e8f510920fa884a74a5ad4 if downstream validation fails."
     }
   },
   "integrity": {
     "digest_algorithm": "sha256",
-    "record_digest": "sha256:e300445a58bb752d423798a274a669be742660832033e41da75872cba3feb0fa",
+    "record_digest": "sha256:0b20673f111e8180253a2f94fca10167754aaba05e2e1628a6877f47985414c0",
     "canonicalization": "rfc8785-jcs",
     "signatures": []
   }
