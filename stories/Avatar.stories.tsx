@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import Avatar from '../src';
+import type { AvatarProps } from '../src';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createConfig, http, WagmiProvider } from 'wagmi';
 import { mainnet, sepolia } from 'wagmi/chains';
@@ -20,6 +21,11 @@ const sepoliaConfig = createConfig({
 });
 
 const queryClient = new QueryClient();
+const defaultArgs: AvatarProps = {
+  address: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
+  size: 42,
+  skipENS: false,
+};
 
 const meta: Meta<typeof Avatar> = {
   title: 'Avatar/With Providers',
@@ -51,11 +57,7 @@ const meta: Meta<typeof Avatar> = {
     className: { control: 'text' },
     alt: { control: 'text' },
   },
-  args: {
-    address: '0x4f3465bD9C3157fe4092f91CC267560C62388523',
-    size: 42,
-    skipENS: false,
-  },
+  args: defaultArgs,
 };
 
 export default meta;
@@ -95,11 +97,8 @@ export const ChainOverride: Story = {
   render: (args) => (
     <WagmiProvider config={sepoliaConfig}>
       <QueryClientProvider client={queryClient}>
-        <Avatar {...args} chainId={sepolia.id} />
+        <Avatar {...defaultArgs} {...args} chainId={sepolia.id} />
       </QueryClientProvider>
     </WagmiProvider>
   ),
-  args: {
-    address: '0x4f3465bD9C3157fe4092f91CC267560C62388523',
-  },
 };

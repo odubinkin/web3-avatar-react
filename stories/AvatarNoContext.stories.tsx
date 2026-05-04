@@ -16,7 +16,7 @@ const meta: Meta<typeof Avatar> = {
   },
   tags: ['autodocs'],
   args: {
-    address: '0x4f3465bD9C3157fe4092f91CC267560C62388523',
+    address: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
     size: 42,
   },
 };

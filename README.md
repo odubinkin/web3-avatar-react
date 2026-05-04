@@ -8,6 +8,21 @@ React avatar component for wagmi/viem applications with ENS-first rendering and 
 npm install web3-avatar-react
 ```
 
+## Run Storybook
+
+```bash
+npm install
+npm run storybook
+```
+
+Storybook will be available at `http://localhost:6006`.
+
+Build static Storybook:
+
+```bash
+npm run build-storybook
+```
+
 Required peer dependencies:
 - `react >= 18`
 - `react-dom >= 18`
