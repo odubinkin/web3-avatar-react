@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useRef } from 'react';
-import { Config, createConfig, http, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
-import { mainnet } from 'viem/chains';
+import { Config, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
 import { normalize } from 'viem/ens';
 import jazzicon from '@metamask/jazzicon';
 import { QueryClientContext } from '@tanstack/react-query';
