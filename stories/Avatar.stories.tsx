@@ -1,87 +1,105 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import Avatar from '../src/Avatar/Avatar';
+import Avatar from '../src';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { http, createConfig, WagmiProvider } from 'wagmi';
+import { createConfig, http, WagmiProvider } from 'wagmi';
 import { mainnet, sepolia } from 'wagmi/chains';
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
-const meta: Meta<typeof Avatar> = {
-  title: 'Example/Avatar (with wagmi context)',
-  component: Avatar,
-  parameters: {
-    // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
-    layout: 'centered',
-  },
-  // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/writing-docs/autodocs
-  tags: ['autodocs'],
-  // More on argTypes: https://storybook.js.org/docs/api/argtypes
-  argTypes: {
-    //backgroundColor: { control: 'color' },
-  },
-  // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#action-args
-  args: {}, // onClick: fn() },
-  decorators: [
-    (Story) => (
-      <WagmiProvider config={config}>
-        <QueryClientProvider client={queryClient}>
-          <Story />
-        </QueryClientProvider>
-      </WagmiProvider>
-    ),
-  ],
-} satisfies Meta<typeof Avatar>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
- // Wagmi config
-const config = createConfig({
+const mainnetConfig = createConfig({
   chains: [mainnet],
   transports: {
     [mainnet.id]: http(),
   },
 });
-const queryClient = new QueryClient();
 
-const customConfig = createConfig({
+const sepoliaConfig = createConfig({
   chains: [sepolia],
   transports: {
     [sepolia.id]: http(),
   },
 });
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const WithAvatar: Story = {
+const queryClient = new QueryClient();
+
+const meta: Meta<typeof Avatar> = {
+  title: 'Avatar/With Providers',
+  component: Avatar,
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'ENS-first avatar for React + wagmi/viem with Jazzicon fallback. Defaults work with only `address`.',
+      },
+    },
+  },
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <WagmiProvider config={mainnetConfig}>
+        <QueryClientProvider client={queryClient}>
+          <Story />
+        </QueryClientProvider>
+      </WagmiProvider>
+    ),
+  ],
+  argTypes: {
+    size: { control: { type: 'number', min: 16, max: 128, step: 2 } },
+    skipENS: { control: 'boolean' },
+    chainId: { control: 'number' },
+    gatewayUrls: { control: 'object' },
+    className: { control: 'text' },
+    alt: { control: 'text' },
+  },
   args: {
-    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
+    address: '0x4f3465bD9C3157fe4092f91CC267560C62388523',
+    size: 42,
+    skipENS: false,
   },
 };
 
-export const WithoutAvatar: Story = {
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const EnsDisabled: Story = {
   args: {
-    address: "0xdaE732e20bd2E105D12f8CE38d486E3a202f2893"
+    skipENS: true,
   },
 };
 
-export const ENSDisabled: Story = {
+export const CustomSizeAndStyle: Story = {
   args: {
-    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
-    skipENS: true
+    size: 72,
+    style: {
+      border: '2px solid #0ea5e9',
+      boxShadow: '0 4px 14px rgba(14,165,233,0.35)',
+    },
   },
 };
 
-export const CustomConfig: Story = {
-  render: (args) => <Avatar {...args} config={customConfig} />, // Custom config can't be passed with args because of circular structure
+export const CustomGatewayUrls: Story = {
   args: {
-    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
-    chainId: sepolia.id,
+    gatewayUrls: ['https://ipfs.io', 'https://cloudflare-ipfs.com'],
   },
 };
 
-export const WrongChain: Story = {
+export const DifferentAddressFallback: Story = {
   args: {
-    address: "0x4f3465bD9C3157fe4092f91CC267560C62388523",
-    chainId: sepolia.id,
+    address: '0xdaE732e20bd2E105D12f8CE38d486E3a202f2893',
+  },
+};
+
+export const ChainOverride: Story = {
+  render: (args) => (
+    <WagmiProvider config={sepoliaConfig}>
+      <QueryClientProvider client={queryClient}>
+        <Avatar {...args} chainId={sepolia.id} />
+      </QueryClientProvider>
+    </WagmiProvider>
+  ),
+  args: {
+    address: '0x4f3465bD9C3157fe4092f91CC267560C62388523',
   },
 };

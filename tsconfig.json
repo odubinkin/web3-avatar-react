@@ -12,7 +12,7 @@
     "baseUrl": "./",
     "declaration": true,
     "outDir": "./dist",
-    "types": ["node", "@types/react", "@storybook/react"],
+    "types": ["node", "@types/react", "vitest/globals", "@testing-library/jest-dom"],
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", ".storybook/**/*.ts"],

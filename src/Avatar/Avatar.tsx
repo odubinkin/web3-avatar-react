@@ -1,72 +1,139 @@
-import React, { useContext, useEffect, useRef } from 'react';
+import React, { CSSProperties, useContext, useEffect, useRef } from 'react';
 import { Config, useChainId, useConfig, useEnsAvatar, useEnsName, WagmiContext } from 'wagmi';
 import { normalize } from 'viem/ens';
 import jazzicon from 'jazzicon';
 import { QueryClientContext } from '@tanstack/react-query';
 
+/**
+ * Props for the `Avatar` component.
+ */
 export interface AvatarProps {
-    address: `0x${string}`;
-    size?: number;
-    chainId?: number;
-    skipENS?: boolean;
-    config?: Config
+  /**
+   * EVM address used for ENS lookup and deterministic fallback icon generation.
+   */
+  address: `0x${string}`;
+  /**
+   * Width and height of the avatar in pixels.
+   * @default 42
+   */
+  size?: number;
+  /**
+   * Optional chain ID for ENS resolution.
+   * When omitted, uses the current chain from `wagmi`.
+   */
+  chainId?: number;
+  /**
+   * Disables ENS lookup and always renders fallback icon.
+   * @default false
+   */
+  skipENS?: boolean;
+  /**
+   * Optional custom wagmi config.
+   * If omitted, uses config from surrounding `WagmiProvider`.
+   */
+  config?: Config;
+  /**
+   * Optional custom IPFS/HTTP gateway URLs used by `useEnsAvatar`.
+   * @default ['https://cloudflare-ipfs.com']
+   */
+  gatewayUrls?: readonly string[];
+  /**
+   * Custom alt text for ENS avatar image.
+   * @default 'ENS avatar'
+   */
+  alt?: string;
+  /**
+   * Optional CSS class for both fallback and ENS image elements.
+   */
+  className?: string;
+  /**
+   * Optional inline style merged with default circular sizing style.
+   */
+  style?: CSSProperties;
 }
 
-const wagmiGatewayUrls = ['https://cloudflare-ipfs.com']
+const DEFAULT_GATEWAY_URLS = ['https://cloudflare-ipfs.com'] as const;
 
-const Avatar: React.FC<AvatarProps> = ({ 
-    address, 
-    size = 42,
-    chainId = undefined,
-    skipENS = false,
-    config = undefined
+/**
+ * Renders an ENS avatar for an address when available.
+ * Falls back to a deterministic Jazzicon when ENS resolution is disabled,
+ * unavailable, or provider contexts are missing.
+ *
+ * @param props Component options for ENS and fallback rendering.
+ * @returns React element with either `<img>` ENS avatar or Jazzicon fallback.
+ */
+const Avatar: React.FC<AvatarProps> = ({
+  address,
+  size = 42,
+  chainId,
+  skipENS = false,
+  config,
+  gatewayUrls = DEFAULT_GATEWAY_URLS,
+  alt = 'ENS avatar',
+  className,
+  style,
 }) => {
-    const queryContext = useContext(QueryClientContext);
-    const wagmiContext = useContext(WagmiContext);
-    const ref = useRef<HTMLDivElement>(null);
+  const queryContext = useContext(QueryClientContext);
+  const wagmiContext = useContext(WagmiContext);
+  const ref = useRef<HTMLDivElement>(null);
+  const hasRequiredProviders = Boolean(queryContext && wagmiContext);
 
-    useEffect(() => {
-        if (ref.current) {
-            ref.current.innerHTML = ''; // Clear the container
-            ref.current.appendChild(jazzicon(size, parseInt(address.slice(2, 10), 16)));
-        }
-    }, [address, size]);
-
-    const jazziconContainer = <div ref={ref} style={{ width: size, height: size, borderRadius: '50%' }} />;
-    
-    if (!queryContext || !wagmiContext) {
-        !skipENS && console.error(
-            "To work with ENS, Avatar component must be used within QueryClientProvider from '@tanstack/query-core' and WagmiContext from 'wagmi'"
-        );
-        return jazziconContainer;
+  useEffect(() => {
+    if (ref.current) {
+      ref.current.innerHTML = '';
+      ref.current.appendChild(jazzicon(size, parseInt(address.slice(2, 10), 16)));
     }
+  }, [address, size]);
 
-    const wagmiConfig = useConfig()
-    const wagmiChainId = useChainId({config: config || wagmiConfig})
+  const containerStyle: CSSProperties = {
+    width: size,
+    height: size,
+    borderRadius: '50%',
+    overflow: 'hidden',
+    ...style,
+  };
 
-    const {data: name, error: nameError} = useEnsName({
-        address: skipENS ? undefined : address,
-        chainId: chainId || wagmiChainId,
-        config: config || wagmiConfig
-    })
+  const fallbackAvatar = <div ref={ref} className={className} style={containerStyle} />;
 
-    const { data: ensAvatar, error: avatarError } = useEnsAvatar({
-        name: skipENS ? undefined : normalize(name || ''),
-        gatewayUrls: wagmiGatewayUrls,
-        chainId: chainId || wagmiChainId,
-        config: config || wagmiConfig
-    });
-
-    useEffect(() => {
-        console.log('ENS Name:', name, nameError)
-        console.log('ENS Avatar:', ensAvatar, avatarError);
-    }, [name, ensAvatar, avatarError, nameError]);
-
-    if (skipENS || !name || !ensAvatar) {
-        return jazziconContainer;
+  if (!hasRequiredProviders) {
+    if (!skipENS) {
+      console.error(
+        "To resolve ENS, Avatar must be used inside both QueryClientProvider and WagmiProvider.",
+      );
     }
+    return fallbackAvatar;
+  }
 
-    return <img src={ensAvatar} alt={name} style={{ width: size, height: size, borderRadius: '50%' }} />;
+  const wagmiConfig = useConfig();
+  const resolvedConfig = config || wagmiConfig;
+  const currentChainId = useChainId({ config: resolvedConfig });
+  const resolvedChainId = chainId || currentChainId;
+
+  const { data: name } = useEnsName({
+    address: skipENS ? undefined : address,
+    chainId: resolvedChainId,
+    config: resolvedConfig,
+  });
+
+  const { data: ensAvatar } = useEnsAvatar({
+    name: skipENS ? undefined : normalize(name || ''),
+    gatewayUrls: [...gatewayUrls],
+    chainId: resolvedChainId,
+    config: resolvedConfig,
+  });
+
+  if (skipENS || !name || !ensAvatar) {
+    return fallbackAvatar;
+  }
+
+  return (
+    <img
+      src={ensAvatar}
+      alt={name || alt}
+      className={className}
+      style={containerStyle}
+    />
+  );
 };
 
 export default Avatar;
