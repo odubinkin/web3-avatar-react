@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "task_id": "202612230654-FH3R33",
+  "evaluator_id": "recovery-context",
+  "evaluator_profile": "EVALUATOR",
+  "generated_at": "2026-12-23T06:59:38.728Z",
+  "verdict": "pass",
+  "summary": "Verified all fifteen wallet examples and intended scope.",
+  "evaluated_sha": "e013c0206b10e2def44ee07e8916bc377de16e83",
+  "blueprint_digest": "108c346c4d94c11d073addf45c275c018f71246236604e466fa2ccbfacf61a4d",
+  "findings": [
+    "Story uses the library component and public Ethereum RPC with five confirmed live ENS images."
+  ],
+  "evidence_refs": [
+    ".agentplane/tasks/202612230654-FH3R33/README.md",
+    "stories/Gallery.stories.tsx"
+  ],
+  "missing_tests": [],
+  "hidden_assumptions": [],
+  "residual_risks": []
+}
