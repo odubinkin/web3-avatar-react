@@ -1,0 +1,78 @@
+.wallet-gallery {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at top right, #302959, transparent 60%), #101324;
+  color: #fafaff;
+  font: 20px/1.2 system-ui, sans-serif;
+}
+.wallet-gallery section {
+  width: min(1104px, 92vw);
+  margin: auto;
+  overflow-x: auto;
+}
+.wallet-gallery h1 {
+  position: sticky;
+  left: 0;
+  margin: 0 0 22px;
+  font-size: 50px;
+  letter-spacing: -2px;
+}
+.wallet-gallery table {
+  width: 100%;
+  min-width: 940px;
+  table-layout: fixed;
+  border-spacing: 0 12px;
+}
+.wallet-gallery th:first-child {
+  width: 162px;
+  padding-left: 30px;
+  text-align: left;
+}
+.wallet-gallery thead th {
+  font-weight: 550;
+  color: #cecdef;
+  padding-bottom: 5px;
+}
+.wallet-gallery tbody :is(th, td) {
+  height: 154px;
+  background: #ffffff0d;
+  border-block: 1px solid #ffffff14;
+}
+.wallet-gallery tbody th {
+  border-radius: 24px 0 0 24px;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.wallet-gallery small {
+  display: block;
+  margin-top: 6px;
+  color: #b3b6d4;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.wallet-gallery td:last-child { border-radius: 0 24px 24px 0; }
+.wallet-gallery td > * {
+  display: block;
+  margin: auto;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px #ffffff1f, 0 8px 20px #09081955;
+}
+
+@media (max-width: 1024px) {
+  .wallet-gallery h1 { font-size: 34px; }
+  .wallet-gallery table { min-width: 740px; }
+  .wallet-gallery thead th { font-size: 15px; }
+  .wallet-gallery th:first-child {
+    position: sticky;
+    left: 0;
+    width: 110px;
+    padding-left: 12px;
+    background: #202339;
+  }
+  .wallet-gallery tbody th { font-size: 21px; }
+  .wallet-gallery small { font-size: 14px; }
+  .wallet-gallery td > * { zoom: 0.72; }
+  .wallet-gallery tbody :is(th, td) { height: 114px; }
+}
